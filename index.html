@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sushi Kawaii Creator 💖</title>
+
+<style>
+body{
+    font-family:Arial;
+    text-align:center;
+    background:linear-gradient(#ffe4ec,#fff);
+    margin:0;
+}
+
+/* PANTALLA INICIO */
+#inicio{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(#ffb6c1,#fff);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+#inicio h1{
+    font-size:40px;
+}
+
+#inicio p{
+    font-size:18px;
+    max-width:300px;
+}
+
+/* BOTON */
+.btn{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+/* JUEGO */
+#juego{
+    display:none;
+}
+
+/* SUSHI */
+#sushi{
+    position:relative;
+    width:150px;
+    height:130px;
+    margin:30px auto;
+}
+
+.base{
+    width:150px;
+    height:80px;
+    background:#fff;
+    border-radius:40px;
+    position:absolute;
+    bottom:0;
+}
+
+.top{
+    width:140px;
+    height:50px;
+    background:#ff8c66;
+    border-radius:30px;
+    position:absolute;
+    top:0;
+    left:5px;
+}
+
+.eye{
+    width:10px;
+    height:10px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:55px;
+}
+#eye1{ left:40px; }
+#eye2{ right:40px; }
+
+#mouth{
+    width:20px;
+    height:10px;
+    border-bottom:2px solid black;
+    border-radius:0 0 20px 20px;
+    position:absolute;
+    top:75px;
+    left:65px;
+}
+
+#lips{
+    position:absolute;
+    width:18px;
+    height:10px;
+    background:#ff4d6d;
+    border-radius:10px;
+    top:75px;
+    left:66px;
+    display:none;
+}
+
+.blush{
+    width:12px;
+    height:6px;
+    background:pink;
+    border-radius:10px;
+    position:absolute;
+    top:65px;
+    display:none;
+}
+#b1{ left:25px; }
+#b2{ right:25px; }
+
+#hair{
+    position:absolute;
+    width:120px;
+    height:30px;
+    border-radius:20px;
+    top:-8px;
+    left:15px;
+    background:#5a3e2b;
+}
+
+#glasses{
+    position:absolute;
+    top:20px;
+    left:5px;
+    font-size:65px;
+    width:140px;
+    text-align:center;
+}
+
+.item{
+    position:absolute;
+    font-size:25px;
+}
+
+button{
+    padding:6px;
+    margin:4px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+}
+
+#galeria{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.card{
+    background:white;
+    padding:10px;
+    margin:10px;
+    border-radius:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- INICIO -->
+<div id="inicio">
+    <h1>🍣 Sushi Kawaii Creator 💖</h1>
+    <p>
+        Aileen ✨ crea tu sushi perfecto, mezcla estilos, colores y accesorios…
+        💖 tu creatividad hace magia 💖
+    </p>
+    <button class="btn" onclick="startGame()">🎮 JUGAR</button>
+</div>
+
+<!-- JUEGO -->
+<div id="juego">
+
+<h1>🍣 Sushi Kawaii PRO 💖</h1>
+
+<div id="sushi">
+    <div class="top"></div>
+    <div class="base"></div>
+
+    <div id="hair"></div>
+
+    <div class="eye" id="eye1"></div>
+    <div class="eye" id="eye2"></div>
+
+    <div id="mouth"></div>
+    <div id="lips"></div>
+
+    <div class="blush" id="b1"></div>
+    <div class="blush" id="b2"></div>
+
+    <div id="glasses"></div>
+</div>
+
+<button onclick="toggleBlush()">Rubor</button>
+<button onclick="toggleLips()">Labios</button>
+
+<br>
+
+<input type="color" onchange="setHair(this.value)">
+<input type="color" onchange="setTop(this.value)">
+<input type="color" onchange="setBase(this.value)">
+
+<br>
+
+<button onclick="setGlasses('🕶️')">🕶️</button>
+<button onclick="setGlasses('👓')">👓</button>
+
+<br>
+
+<button onclick="add('🎀')">🎀</button>
+<button onclick="add('👑')">👑</button>
+<button onclick="add('✨')">✨</button>
+
+<br><br>
+
+<input id="nombre" placeholder="Nombre">
+<button onclick="guardar()">💾 Guardar</button>
+
+<h2>🍣 Galería</h2>
+<div id="galeria"></div>
+
+</div>
+
+<script>
+
+function startGame(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("juego").style.display="block";
+}
+
+function toggleBlush(){
+    let v=b1.style.display=="block"?"none":"block";
+    b1.style.display=v;
+    b2.style.display=v;
+}
+
+function toggleLips(){
+    if(lips.style.display=="block"){
+        lips.style.display="none";
+        mouth.style.display="block";
+    }else{
+        lips.style.display="block";
+        mouth.style.display="none";
+    }
+}
+
+function setHair(c){ hair.style.background=c; }
+function setTop(c){ document.querySelector(".top").style.background=c; }
+function setBase(c){ document.querySelector(".base").style.background=c; }
+
+function setGlasses(g){
+    glasses.innerText=g;
+}
+
+function add(icon){
+    let d=document.createElement("div");
+    d.className="item";
+    d.innerText=icon;
+
+    d.style.top=Math.random()*100+"px";
+    d.style.left=Math.random()*100+"px";
+
+    sushi.appendChild(d);
+}
+
+function guardar(){
+    let nombre=document.getElementById("nombre").value;
+    if(nombre==""){ alert("ponle nombre 😤"); return; }
+
+    let clone=sushi.cloneNode(true);
+
+    let card=document.createElement("div");
+    card.className="card";
+    card.appendChild(clone);
+
+    let p=document.createElement("p");
+    p.innerText=nombre;
+
+    card.appendChild(p);
+    galeria.appendChild(card);
+}
+
+</script>
+
+</body>
+</html>
